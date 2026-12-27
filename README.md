@@ -78,4 +78,6 @@ Python 3.9 or newer, no other packages. Tests: `python3 -m unittest`
 
 Thomas Lee, United Kingdom, with the help of AI tools. I build software with AI coding agents and write down what goes wrong on the way. Videos: YouTube, [@tomforce](https://www.youtube.com/@tomforce). More small tools from the same work: [github.com/tforcepower](https://github.com/tforcepower?tab=repositories).
 
+This is an independent project. It is not made, checked or supported by Anthropic. Claude is a trademark of Anthropic.
+
 MIT licence.
