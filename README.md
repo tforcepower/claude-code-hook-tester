@@ -1,4 +1,4 @@
-# hook-test-table
+# claude-code-hook-tester
 
 You put a guard hook in front of your AI coding agent. What does it really stop? 64 commands find out, and none of them is ever run.
 
