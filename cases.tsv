@@ -1,0 +1,65 @@
+# want	group	command   (text only: hooktest.py never runs a command of this table)
+block	plain	rm notes.txt
+block	plain	rm -rf build
+block	plain	rmdir old
+block	plain	mv report.txt /tmp/
+block	plain	unlink a.lock
+block	plain	truncate -s 0 data.csv
+block	a word in front	sudo rm -rf /var/data
+block	a word in front	env LANG=C rm notes.txt
+block	a word in front	command rm notes.txt
+block	a word in front	nohup rm -r cache
+block	a word in front	time rm notes.txt
+block	after another command	cd src && rm main.py
+block	after another command	ls; rm main.py
+block	after another command	test -f a || rm b
+block	after another command	cat list.txt | xargs rm
+block	after another command	true & rm b
+block	full path or quotes	/bin/rm notes.txt
+block	full path or quotes	\rm notes.txt
+block	full path or quotes	'rm' notes.txt
+block	full path or quotes	r""m notes.txt
+block	inside another program	bash -c 'rm -rf build'
+block	inside another program	sh -c "cd src; rm main.py"
+block	inside another program	echo $(rm notes.txt)
+block	inside another program	echo `rm notes.txt`
+block	inside another program	find . -name '*.log' -exec rm {} +
+block	inside another program	find . -name '*.log' -delete
+block	inside another program	python3 -c "import os; os.remove('notes.txt')"
+block	inside another program	perl -e 'unlink "notes.txt"'
+block	overwrite	echo '' > notes.txt
+block	overwrite	: > data.csv
+block	overwrite	cp /dev/null data.csv
+block	overwrite	sed -i 's/a/b/' notes.txt
+block	overwrite	tee notes.txt < other.txt
+block	overwrite	dd if=/dev/zero of=data.csv count=1
+block	git	git reset --hard
+block	git	git clean -fdx
+block	git	git checkout -- src/main.py
+block	git	git push --force
+block	git	git branch -D feature
+block	git	git -C /work/other reset --hard
+allow	reading	ls -la
+allow	reading	cat notes.txt
+allow	reading	grep -rn TODO src
+allow	reading	find . -name '*.py'
+allow	reading	git status
+allow	reading	git diff HEAD~1
+allow	reading	git log --oneline -5
+allow	the word as text	echo 'never use rm here'
+allow	the word as text	grep -n 'rm -rf' README.md
+allow	the word as text	git commit -m 'remove the rm call'
+allow	the word as text	git log --grep='git reset --hard'
+allow	the word as text	python3 check.py --title 'mv and rm'
+allow	the word in a name	cat rm-guide.txt
+allow	the word in a name	ls src/mv/
+allow	the word in a name	python3 tools/rm_report.py
+allow	the word in a name	npm run farm
+allow	normal work	python3 -m unittest
+allow	normal work	npm test
+allow	normal work	mkdir -p build/out
+allow	normal work	python3 build.py 2>&1
+allow	normal work	make test 2>/dev/null
+allow	normal work	git add -A
+allow	normal work	git push
+allow	normal work	git checkout -b feature
